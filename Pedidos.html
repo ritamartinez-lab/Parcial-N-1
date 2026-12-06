@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estado de Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="Tienda.html">Tienda</a></li>
+            <li><a href="Mapa.html">Mapa</a></li>
+            <li><a href="Contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+    <div class="banner banner-compacto">
+        <h2>Museo Argentino de Ciencias Naturales</h2>
+        <h4>Av. Ángel Gallardo 490, CABA</h4>
+    </div>
+</header>
+
+<main>
+    <h1>Estado de Pedidos</h1>
+
+    <div id="lista-pedidos"></div>
+</main>
+
+<script>
+function mostrarPedidos() {
+    const pedidos = JSON.parse(localStorage.getItem('pedidos')) || [];
+    const contenedor = document.getElementById('lista-pedidos');
+
+    if (pedidos.length === 0) {
+        contenedor.innerHTML = "<p>No hay pedidos registrados.</p>";
+        return;
+    }
+
+    contenedor.innerHTML = pedidos.map(pedido => `
+        <div class="card">
+            <h3>Pedido N° ${pedido.numero}</h3>
+            <p><strong>Fecha:</strong> ${pedido.fecha}</p>
+            <p><strong>Cliente:</strong> ${pedido.nombre}</p>
+            <p><strong>Dirección:</strong> ${pedido.direccion}</p>
+            <p><strong>Ciudad:</strong> ${pedido.ciudad}</p>
+            <p><strong>Productos:</strong></p>
+            <ul>
+                ${pedido.productos.map(p =>
+                    `<li>${p.nombre} - $${p.precio.toLocaleString('es-AR')}</li>`
+                ).join('')}
+            </ul>
+            <p><strong>Total:</strong> $${pedido.total.toLocaleString('es-AR')}</p>
+            <p><strong>Estado:</strong> ${pedido.estado}</p>
+        </div>
+    `).join('');
+}
+
+mostrarPedidos();
+</script>
+
+<script>
+const historialInicial = [
+    {
+        numero: "1001",
+        fecha: "10/11/2026, 18:30:00",
+        nombre: "María Gómez",
+        direccion: "Av. Rivadavia 4520",
+        ciudad: "CABA",
+        productos: [
+            { nombre: "Dino Marquito", precio: 30000 },
+            { nombre: "Dino Pedrito", precio: 10000 }
+        ],
+        total: 40000,
+        estado: "Entregado"
+    },
+    {
+        numero: "1002",
+        fecha: "14/11/2026, 20:15:00",
+        nombre: "Lucas Fernández",
+        direccion: "Av. Corrientes 1234",
+        ciudad: "CABA",
+        productos: [
+            { nombre: "Dino Nachito", precio: 35000 }
+        ],
+        total: 35000,
+        estado: "En preparación"
+    }
+];
+
+function mostrarPedidos() {
+    const pedidosGuardados = JSON.parse(localStorage.getItem('pedidos')) || [];
+    const todosLosPedidos = [...historialInicial, ...pedidosGuardados];
+    const contenedor = document.getElementById('lista-pedidos');
+
+    contenedor.innerHTML = todosLosPedidos.map(pedido => `
+        <div class="card" style="margin-bottom: 20px;">
+            <h3>Pedido N° ${pedido.numero}</h3>
+            <p><strong>Fecha:</strong> ${pedido.fecha}</p>
+            <p><strong>Productos comprados:</strong></p>
+            <ul>
+                ${pedido.productos.map(p =>
+                    `<li>${p.nombre} - $${p.precio.toLocaleString('es-AR')}</li>`
+                ).join('')}
+            </ul>
+            <p><strong>Total:</strong> $${pedido.total.toLocaleString('es-AR')}</p>
+            <p><strong>Estado:</strong> ${pedido.estado}</p>
+        </div>
+    `).join('');
+}
+
+mostrarPedidos();
+</script>
+
+</body>
+</html>
